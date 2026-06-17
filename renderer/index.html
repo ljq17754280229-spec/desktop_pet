@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&#8203;</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="pet-container">
+    <!-- 对话气泡 -->
+    <div id="speech-bubble" class="speech-bubble hidden">
+      <span id="speech-text"></span>
+      <div class="bubble-tail"></div>
+    </div>
+
+    <!-- 特效粒子容器 -->
+    <div id="particles-container"></div>
+
+    <!-- 角色容器 -->
+    <div id="character-wrapper">
+      <div id="character" class="character">
+        <img id="pet-image" src="../assets/pet_idle.png" alt="" title="" draggable="false">
+      </div>
+      <!-- 互动点击特效 -->
+      <div id="click-effect" class="click-effect hidden"></div>
+    </div>
+
+    <!-- 状态面板 -->
+    <div id="status-dashboard" class="status-dashboard">
+      <!-- 心情/精力 -->
+      <div id="mood-indicator" class="status-circle mood-circle" data-value="100">
+        <svg class="status-ring" viewBox="0 0 36 36">
+          <circle class="ring-bg" cx="18" cy="18" r="15.9155" pathLength="100" />
+          <circle id="energy-fill" class="ring-fill energy-fill" cx="18" cy="18" r="15.9155" pathLength="100" />
+        </svg>
+        <span id="mood-emoji">😊</span>
+      </div>
+      <!-- 饱腹度 -->
+      <div id="hunger-indicator" class="status-circle" data-value="100">
+        <svg class="status-ring" viewBox="0 0 36 36">
+          <circle class="ring-bg" cx="18" cy="18" r="15.9155" pathLength="100" />
+          <circle id="hunger-fill" class="ring-fill hunger-fill" cx="18" cy="18" r="15.9155" pathLength="100" />
+        </svg>
+        <span class="status-icon">🍔</span>
+      </div>
+      <!-- 好感度 -->
+      <div id="affection-indicator" class="status-circle" data-value="100">
+        <svg class="status-ring" viewBox="0 0 36 36">
+          <circle class="ring-bg" cx="18" cy="18" r="15.9155" pathLength="100" />
+          <circle id="affection-fill" class="ring-fill affection-fill" cx="18" cy="18" r="15.9155" pathLength="100" />
+        </svg>
+        <span class="status-icon">❤️</span>
+      </div>
+    </div>
+
+    <div id="game-ui-container" class="hidden"></div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

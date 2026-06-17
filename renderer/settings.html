@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电子小宝 - 设置</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .settings-container {
+      width: 100%;
+      height: 100vh;
+      background: linear-gradient(145deg, rgba(255, 245, 248, 0.98), rgba(255, 230, 240, 0.98));
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(255, 105, 180, 0.2),
+                  0 0 0 1px rgba(255, 182, 193, 0.3);
+    }
+
+    /* 标题栏 */
+    .title-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      background: linear-gradient(135deg, #ffb6c1, #ffc0cb, #ffb6c1);
+      -webkit-app-region: drag;
+    }
+
+    .title-bar h1 {
+      font-size: 16px;
+      color: #fff;
+      font-weight: 600;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .close-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-app-region: no-drag;
+      transition: all 0.2s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.5);
+      transform: scale(1.1);
+    }
+
+    /* 设置内容 */
+    .settings-content {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    .setting-group {
+      margin-bottom: 24px;
+    }
+
+    .setting-group-title {
+      font-size: 13px;
+      color: #c77dba;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .setting-item:hover {
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 12px rgba(255, 182, 193, 0.2);
+    }
+
+    .setting-label {
+      font-size: 14px;
+      color: #5a3d5c;
+    }
+
+    .setting-desc {
+      font-size: 11px;
+      color: #b0a0b0;
+      margin-top: 4px;
+    }
+
+    /* 开关 */
+    .toggle {
+      position: relative;
+      width: 48px;
+      height: 26px;
+      border-radius: 13px;
+      background: #ddd;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .toggle.active {
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .toggle.active::after {
+      transform: translateX(22px);
+    }
+
+    /* 滑块 */
+    .slider-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .slider {
+      -webkit-appearance: none;
+      width: 120px;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #ffc0cb, #ff69b4);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(255, 105, 180, 0.3);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    .slider-value {
+      font-size: 13px;
+      color: #ff69b4;
+      font-weight: 600;
+      min-width: 30px;
+      text-align: right;
+    }
+
+    /* 底部 */
+    .settings-footer {
+      padding: 16px 24px;
+      text-align: center;
+      color: #c0a0b0;
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 182, 193, 0.2);
+    }
+
+    .settings-footer span {
+      color: #ff69b4;
+    }
+
+    /* 滚动条美化 */
+    .settings-content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .settings-content::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .settings-content::-webkit-scrollbar-thumb {
+      background: rgba(255, 182, 193, 0.4);
+      border-radius: 3px;
+    }
+
+    .settings-content::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 182, 193, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="settings-container">
+    <div class="title-bar">
+      <h1>⚙️ 电子小宝设置</h1>
+      <button class="close-btn" id="close-btn">✕</button>
+    </div>
+
+    <div class="settings-content">
+      <!-- 显示设置 -->
+      <div class="setting-group">
+        <div class="setting-group-title">🎨 显示设置</div>
+        
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">窗口置顶</div>
+            <div class="setting-desc">始终显示在其他窗口上方</div>
+          </div>
+          <div class="toggle active" id="toggle-always-top" data-setting="alwaysOnTop"></div>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">角色大小</div>
+            <div class="setting-desc">调整小宝的显示大小</div>
+          </div>
+          <div class="slider-container">
+            <input type="range" class="slider" id="slider-size" min="50" max="150" value="100" data-setting="petSize">
+            <span class="slider-value" id="size-value">100%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 行为设置 -->
+      <div class="setting-group">
+        <div class="setting-group-title">🎭 行为设置</div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">散步速度</div>
+            <div class="setting-desc">调整小宝散步的速度</div>
+          </div>
+          <div class="slider-container">
+            <input type="range" class="slider" id="slider-walk-speed" min="1" max="5" value="2" data-setting="walkSpeed">
+            <span class="slider-value" id="walk-speed-value">2</span>
+          </div>
+        </div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">说话频率</div>
+            <div class="setting-desc">小宝自动说话的间隔时间</div>
+          </div>
+          <div class="slider-container">
+            <input type="range" class="slider" id="slider-chat-freq" min="10" max="120" value="30" step="10" data-setting="chatFrequency">
+            <span class="slider-value" id="chat-freq-value">30秒</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 关于 -->
+      <div class="setting-group">
+        <div class="setting-group-title">💝 关于</div>
+
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">电子小宝 v26.3.10</div>
+            <div class="setting-desc">开发者：小瓶芋圆啵啵</div>
+            <div class="setting-desc">你的可爱桌面伙伴 ♡</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-footer">
+      用 <span>♡</span> 制作 · 电子小宝
+    </div>
+  </div>
+
+  <script>
+    // 页面加载时获取初始设置
+    window.addEventListener('DOMContentLoaded', () => {
+      const settings = window.petAPI.getSettings();
+      
+      const toggleTop = document.getElementById('toggle-always-top');
+      if (settings.alwaysOnTop) {
+        toggleTop.classList.add('active');
+      } else {
+        toggleTop.classList.remove('active');
+      }
+
+      const sizeSlider = document.getElementById('slider-size');
+      sizeSlider.value = Math.round(settings.petSize * 100);
+      document.getElementById('size-value').textContent = `${sizeSlider.value}%`;
+
+      const speedSlider = document.getElementById('slider-walk-speed');
+      speedSlider.value = settings.walkSpeed;
+      document.getElementById('walk-speed-value').textContent = speedSlider.value;
+
+      const freqSlider = document.getElementById('slider-chat-freq');
+      freqSlider.value = settings.chatFrequency / 1000;
+      document.getElementById('chat-freq-value').textContent = `${freqSlider.value}秒`;
+    });
+
+    // 关闭按钮
+    document.getElementById('close-btn').addEventListener('click', () => {
+      window.petAPI.closeSettings();
+    });
+
+    // 开关
+    document.querySelectorAll('.toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        toggle.classList.toggle('active');
+        sendSettings();
+      });
+    });
+
+    // 滑块
+    document.getElementById('slider-size').addEventListener('input', (e) => {
+      document.getElementById('size-value').textContent = `${e.target.value}%`;
+      sendSettings();
+    });
+
+    document.getElementById('slider-walk-speed').addEventListener('input', (e) => {
+      document.getElementById('walk-speed-value').textContent = e.target.value;
+      sendSettings();
+    });
+
+    document.getElementById('slider-chat-freq').addEventListener('input', (e) => {
+      document.getElementById('chat-freq-value').textContent = `${e.target.value}秒`;
+      sendSettings();
+    });
+
+    // 发送设置
+    function sendSettings() {
+      const settings = {
+        alwaysOnTop: document.getElementById('toggle-always-top').classList.contains('active'),
+        petSize: parseInt(document.getElementById('slider-size').value) / 100,
+        walkSpeed: parseInt(document.getElementById('slider-walk-speed').value),
+        chatFrequency: parseInt(document.getElementById('slider-chat-freq').value) * 1000,
+      };
+
+      window.petAPI.updateSettings(settings);
+    }
+  </script>
+</body>
+</html>

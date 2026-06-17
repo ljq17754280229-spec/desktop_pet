@@ -1,0 +1,610 @@
+/* ============================================
+   桌面萌妹 - Desktop Pet Styles
+   ============================================ */
+
+/* 基础重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+}
+
+/* ============================================
+   主容器
+   ============================================ */
+#pet-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* ============================================
+   角色样式
+   ============================================ */
+#character-wrapper {
+  position: relative;
+  cursor: grab;
+  z-index: 10;
+}
+
+#character-wrapper:active {
+  cursor: grabbing;
+}
+
+.character {
+  position: relative;
+  width: 100px;
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.character img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(255, 182, 193, 0.4));
+  transition: filter 0.3s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 呼吸动画 */
+.character.breathing img {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.02); }
+}
+
+/* 弹跳动画 */
+.character.bouncing img {
+  animation: bounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes bounce {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.9, 1.1); }
+  50% { transform: scale(1.1, 0.9); }
+  70% { transform: scale(0.95, 1.05); }
+  100% { transform: scale(1); }
+}
+
+/* 摇晃动画 */
+.character.shaking img {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-5deg); }
+  80% { transform: rotate(5deg); }
+}
+
+/* 开心跳动 */
+.character.happy-jump img {
+  animation: happyJump 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes happyJump {
+  0% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-20px) rotate(-5deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-10px) rotate(5deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* 困觉摇晃 */
+.character.sleepy-sway img {
+  animation: sleepySway 4s ease-in-out infinite;
+}
+
+@keyframes sleepySway {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(-3deg); }
+  75% { transform: translateY(-3px) rotate(3deg); }
+}
+
+/* 走路动画 */
+.character.walking img {
+  animation: walkBob 0.5s ease-in-out infinite;
+}
+
+@keyframes walkBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(-2deg); }
+  75% { transform: translateY(-5px) rotate(2deg); }
+}
+
+/* 翻转（朝左走） */
+.character.flip img {
+  transform: scaleX(-1);
+}
+
+.character.walking.flip img {
+  animation: walkBobFlip 0.5s ease-in-out infinite;
+}
+
+@keyframes walkBobFlip {
+  0%, 100% { transform: scaleX(-1) translateY(0) rotate(0deg); }
+  25% { transform: scaleX(-1) translateY(-5px) rotate(2deg); }
+  75% { transform: scaleX(-1) translateY(-5px) rotate(-2deg); }
+}
+
+/* 悬停效果 */
+.character:hover img {
+  filter: drop-shadow(0 6px 20px rgba(255, 105, 180, 0.5)) brightness(1.05);
+}
+
+/* 点击效果 */
+.character:active img {
+  transform: scale(0.95);
+}
+
+/* ============================================
+   对话气泡
+   ============================================ */
+.speech-bubble {
+  position: absolute;
+  bottom: 130px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 245, 0.95));
+  border-radius: 12px;
+  padding: 6px 12px;
+  max-width: 180px;
+  min-width: 40px;
+  width: max-content;
+  font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: #5a3d5c;
+  text-align: center;
+  box-shadow: 
+    0 4px 15px rgba(255, 182, 193, 0.3),
+    0 0 0 1px rgba(255, 182, 193, 0.2);
+  backdrop-filter: blur(10px);
+  z-index: 20;
+  white-space: normal;
+  word-wrap: break-word;
+  opacity: 1;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: bubbleAppear 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.speech-bubble.hidden {
+  opacity: 0;
+  transform: translateX(-50%) scale(0.8) translateY(10px);
+  pointer-events: none;
+}
+
+@keyframes bubbleAppear {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.5) translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1) translateY(0);
+  }
+}
+
+.bubble-tail {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid rgba(255, 255, 255, 0.95);
+}
+
+/* ============================================
+   情绪与状态指示面板
+   ============================================ */
+.status-dashboard {
+  position: absolute;
+  bottom: 35px; /* 下移，放在人物右侧偏下 */
+  right: 25px; /* 处于之前两次距离的中间 */
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* 减小间距 */
+  z-index: 15;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(8px);
+  padding: 5px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.status-circle {
+  position: relative;
+  width: 24px;  /* 缩小圈圈 */
+  height: 24px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.status-icon {
+  font-size: 11px; /* 缩小图标 */
+  z-index: 2;
+}
+
+.mood-circle {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  font-size: 12px; /* 缩小表情 */
+}
+.mood-circle span {
+  z-index: 2;
+}
+
+/* 悬停时显示具体数值 */
+.status-circle::after {
+  content: attr(data-value) '%';
+  position: absolute;
+  right: 30px; /* 气泡弹出位置微调 */
+  top: 50%;
+  transform: translateY(-50%) translateX(5px);
+  background: rgba(255,255,255,0.95);
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #5a3d5c;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  opacity: 0;
+  transition: all 0.2s ease;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.status-circle:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.mood-circle:hover {
+  transform: scale(1.1);
+}
+
+@keyframes moodPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ============================================
+   粒子特效
+   ============================================ */
+#particles-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 18px;
+  animation: particleFloat 2s ease-out forwards;
+}
+
+@keyframes particleFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(0.3) rotate(360deg);
+  }
+}
+
+/* 爱心粒子 */
+.particle.heart {
+  color: #ff69b4;
+  animation: heartFloat 1.5s ease-out forwards;
+}
+
+@keyframes heartFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-40px) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(0.8);
+  }
+}
+
+/* 星星粒子 */
+.particle.star {
+  color: #ffd700;
+  animation: starFloat 1.8s ease-out forwards;
+}
+
+@keyframes starFloat {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(1.5) rotate(720deg);
+  }
+}
+
+/* 食物粒子 */
+.particle.food {
+  animation: foodFall 1s ease-in forwards;
+}
+
+@keyframes foodFall {
+  0% {
+    opacity: 1;
+    transform: translateY(-30px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.5);
+  }
+}
+
+/* ZZZ 粒子 */
+.particle.zzz {
+  color: #b0a0d0;
+  font-weight: bold;
+  animation: zzzFloat 3s ease-out infinite;
+}
+
+@keyframes zzzFloat {
+  0% {
+    opacity: 0.3;
+    transform: translateY(0) translateX(0) scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-30px) translateX(15px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) translateX(30px) scale(1.3);
+  }
+}
+
+/* ============================================
+   点击特效
+   ============================================ */
+.click-effect {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.click-effect.active {
+  animation: clickRipple 0.6s ease-out forwards;
+  background: radial-gradient(circle, rgba(255, 182, 193, 0.6) 0%, transparent 70%);
+}
+
+@keyframes clickRipple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.click-effect.hidden {
+  display: none;
+}
+
+/* ============================================
+   右键菜单
+   ============================================ */
+.context-menu {
+  position: fixed;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(255, 245, 248, 0.98));
+  border-radius: 12px;
+  padding: 6px 0;
+  min-width: 100px;
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(255, 182, 193, 0.15);
+  backdrop-filter: blur(20px);
+  z-index: 1000;
+  opacity: 1;
+  transform: scale(1);
+  transform-origin: top left;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  animation: menuAppear 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.context-menu.hidden {
+  opacity: 0;
+  transform: scale(0.9);
+  pointer-events: none;
+}
+
+@keyframes menuAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.menu-item {
+  padding: 6px 12px;
+  font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  font-size: 11px;
+  color: #5a3d5c;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+  border-radius: 6px;
+  margin: 1px 4px;
+}
+
+.menu-item:hover {
+  background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+  color: #fff;
+  padding-left: 16px;
+}
+
+.menu-separator {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 182, 193, 0.4), transparent);
+  margin: 4px 10px;
+}
+
+/* ============================================
+   动画工具类
+   ============================================ */
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.scale-in {
+  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes scaleIn {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+/* ============================================
+   游戏 UI 样式
+   ============================================ */
+#game-ui-container {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 200;
+  transition: opacity 0.3s ease;
+}
+
+#game-ui-container.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rps-buttons {
+  display: flex;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 8px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.game-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  padding: 5px;
+  border-radius: 50%;
+}
+
+.game-btn:hover {
+  transform: scale(1.2);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.rps-result {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* ============================================
+   进度环指示器
+   ============================================ */
+.status-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* 旋转使得起点位于正上方 */
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #f0f0f0;
+  stroke-width: 3;
+}
+
+.ring-fill {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 100 100;
+  transition: stroke-dashoffset 0.5s ease, stroke 0.5s ease;
+}
+
+.energy-fill { stroke: #34c759; }
+.hunger-fill { stroke: #ff9500; }
+.affection-fill { stroke: #ff2d55; }
